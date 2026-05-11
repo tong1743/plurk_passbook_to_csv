@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>噗幣存摺資料轉 CSV</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>噗幣存摺資料轉 CSV</h1>
+        <p class="subtitle">貼上從<a href="https://www.plurk.com/Premium/log">噗幣存摺</a>複製的資料，整理成「日期、噗幣、類型、備註、餘額」五欄表格。</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="clearBtn">清空</button>
+        <button type="button" id="downloadBtn" class="primary" disabled>輸出 CSV</button>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="轉換工作區">
+      <div class="panel">
+        <div class="panel-title">
+          <span>原始資料</span>
+        </div>
+        <textarea id="sourceInput" spellcheck="false" placeholder="例如：
+2026-05-11	+5	送給 ಠ_ಠ 匿名		10	
+2026-05-11	-1	送給 ಠ_ಠ 匿名	返幣！	9	"></textarea>
+        <div class="hint">每列需包含：日期、噗幣、類型、備註、餘額。備註可以是空白。</div>
+      </div>
+
+      <div class="results">
+        <section class="panel" aria-label="噗幣統計">
+          <div class="panel-title">
+            <span>噗幣統計</span>
+            <span id="statsScope" class="message">尚未解析</span>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card income">
+              <span class="stat-label">本月收入</span>
+              <strong id="monthIncome">0</strong>
+            </div>
+            <div class="stat-card expense">
+              <span class="stat-label">本月支出</span>
+              <strong id="monthExpense">0</strong>
+            </div>
+            <div class="stat-card income">
+              <span class="stat-label">本年收入</span>
+              <strong id="yearIncome">0</strong>
+            </div>
+            <div class="stat-card expense">
+              <span class="stat-label">本年支出</span>
+              <strong id="yearExpense">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">
+            <span>整理結果</span>
+            <span id="rowCount" class="message">尚未解析</span>
+          </div>
+          <div class="table-wrap" id="resultWrap">
+            <div class="empty">貼上資料後會自動顯示表格。</div>
+          </div>
+          <div class="hint statusbar">
+            <span id="statusMessage" class="message">CSV 會以 UTF-8 編碼輸出。</span>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
